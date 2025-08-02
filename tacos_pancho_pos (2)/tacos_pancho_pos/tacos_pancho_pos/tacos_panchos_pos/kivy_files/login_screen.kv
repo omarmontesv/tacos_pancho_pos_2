@@ -1,0 +1,98 @@
+<LoginScreen>:
+    canvas.before:
+        # Fondo de pantalla
+        Rectangle:
+            source: 'images/fondoinicio.jpg'
+            size: self.size
+            pos: self.pos
+
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(40)
+        spacing: dp(20)
+        
+        # Logo/Texto principal
+        Label:
+            text: 'Tacos Pancho'
+            font_size: '32sp'
+            bold: True
+            color: 1, 1, 1, 1  # Texto blanco
+            size_hint_y: None
+            height: dp(60)
+
+        # Panel de formulario
+        BoxLayout:
+            orientation: 'vertical'
+            spacing: dp(15)
+            padding: dp(20)
+            size_hint_y: None
+            height: dp(300)
+            pos_hint: {'center_x': 0.5}
+            canvas.before:
+                Color:
+                    rgba: 1, 1, 1, 0.9  # Fondo blanco semi-transparente
+                RoundedRectangle:
+                    size: self.size
+                    pos: self.pos
+                    radius: [25,]  # Bordes redondeados
+
+            # Campos de texto
+            Label:
+                text: 'Usuario:'
+                font_size: '16sp'
+                color: 0.2, 0.2, 0.2, 1
+            
+            TextInput:
+                id: user_id
+                multiline: False
+                font_size: '18sp'
+                size_hint_y: None
+                height: dp(50)
+                background_color: 1, 1, 1, 0.8
+            
+            Label:
+                text: 'Contraseña:'
+                font_size: '16sp'
+                color: 0.2, 0.2, 0.2, 1
+            
+            TextInput:
+                id: password
+                password: True
+                multiline: False
+                font_size: '18sp'
+                size_hint_y: None
+                height: dp(50)
+                background_color: 1, 1, 1, 0.8
+
+        # Botones
+        BoxLayout:
+            size_hint_y: None
+            height: dp(50)
+            spacing: dp(20)
+            
+            Button:
+                text: 'Iniciar Sesión'
+                background_color: 0.2, 0.7, 0.2, 1  # Verde vibrante
+                background_normal: ''
+                color: 1, 1, 1, 1  # Texto blanco
+                font_size: '18sp'
+                bold: True
+                on_release: root.login()
+            
+            Button:
+                text: 'Registrarse'
+                background_color: 0.3, 0.4, 0.8, 1  # Azul atractivo
+                background_normal: ''
+                color: 1, 1, 1, 1
+                font_size: '18sp'
+                on_release: root.go_to_register()
+
+<Button>:
+    canvas.before:
+        # Efecto de bordes redondeados
+        Color:
+            rgba: self.background_color
+        RoundedRectangle:
+            size: self.size
+            pos: self.pos
+            radius: [10,]

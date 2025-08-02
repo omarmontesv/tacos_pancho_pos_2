@@ -1,0 +1,172 @@
+<RegisterScreen>:
+    canvas.before:
+        # Fondo de pantalla (usa el mismo que login para consistencia)
+        Rectangle:
+            source: 'images/fondoinicio.jpg'
+            size: self.size
+            pos: self.pos
+        # Capa oscura para mejor contraste
+        Color:
+            rgba: 0, 0, 0, 0.3
+        Rectangle:
+            size: self.size
+            pos: self.pos
+
+    ScrollView:
+        do_scroll_x: False
+        BoxLayout:
+            orientation: 'vertical'
+            size_hint_y: None
+            height: max(self.minimum_height, root.height)
+            padding: dp(40)
+            spacing: dp(15)
+
+            # Título
+            Label:
+                text: 'Registro de Usuario'
+                font_size: '32sp'
+                bold: True
+                color: 1, 1, 1, 1
+                size_hint_y: None
+                height: dp(60)
+
+            # Panel de formulario
+            BoxLayout:
+                orientation: 'vertical'
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: dp(15)
+                padding: dp(25)
+                canvas.before:
+                    Color:
+                        rgba: 1, 1, 1, 0.9  # Fondo blanco semi-transparente
+                    RoundedRectangle:
+                        size: self.size
+                        pos: self.pos
+                        radius: [dp(20),]  # Bordes redondeados
+
+                # Campos de texto con estilo
+                GridLayout:
+                    cols: 1
+                    size_hint_y: None
+                    height: self.minimum_height
+                    spacing: dp(10)
+                    padding: dp(5)
+
+                    # Campos de texto personalizados
+                    CampoTexto:
+                        id: nombre
+                        hint_text: "Nombre"
+                        icon_left: "account"
+                    
+                    CampoTexto:
+                        id: apellido_p
+                        hint_text: "Apellido Paterno"
+                        icon_left: "account"
+                    
+                    CampoTexto:
+                        id: apellido_m
+                        hint_text: "Apellido Materno"
+                        icon_left: "account"
+                    
+                    CampoTexto:
+                        id: telefono
+                        hint_text: "Teléfono"
+                        input_filter: 'int'
+                        icon_left: "phone"
+                    
+                    CampoTexto:
+                        id: telefono_emergencia
+                        hint_text: "Teléfono Emergencia"
+                        input_filter: 'int'
+                        icon_left: "phone-alert"
+                    
+                    CampoTexto:
+                        id: correo
+                        hint_text: "Correo Electrónico"
+                        icon_left: "email"
+                    
+                    CampoTexto:
+                        id: direccion
+                        hint_text: "Dirección"
+                        icon_left: "home"
+                    
+                    CampoTexto:
+                        id: fecha_nacimiento
+                        hint_text: "Fecha Nacimiento (dd-mm-aaaa)"
+                        icon_left: "calendar"
+                    
+                    CampoTexto:
+                        id: password
+                        hint_text: "Contraseña"
+                        password: True
+                        icon_left: "lock"
+
+            # Botones
+            BoxLayout:
+                size_hint_y: None
+                height: dp(60)
+                spacing: dp(20)
+                padding: [dp(30), 0, dp(30), 0]
+
+                Button:
+                    text: 'Registrar'
+                    background_color: 0.2, 0.7, 0.2, 1  # Verde
+                    background_normal: ''
+                    color: 1, 1, 1, 1
+                    font_size: '18sp'
+                    bold: True
+                    on_release: root.registrar_usuario()
+                    canvas.before:
+                        Color:
+                            rgba: self.background_color
+                        RoundedRectangle:
+                            size: self.size
+                            pos: self.pos
+                            radius: [dp(10),]
+
+                Button:
+                    text: 'Limpiar'
+                    background_color: 0.8, 0.5, 0.1, 1  # Naranja
+                    background_normal: ''
+                    color: 1, 1, 1, 1
+                    font_size: '18sp'
+                    on_release: root.limpiar_campos()
+                    canvas.before:
+                        Color:
+                            rgba: self.background_color
+                        RoundedRectangle:
+                            size: self.size
+                            pos: self.pos
+                            radius: [dp(10),]
+
+                Button:
+                    text: 'Volver'
+                    background_color: 0.3, 0.4, 0.8, 1  # Azul
+                    background_normal: ''
+                    color: 1, 1, 1, 1
+                    font_size: '18sp'
+                    on_release: root.manager.current = 'login_screen'
+                    canvas.before:
+                        Color:
+                            rgba: self.background_color
+                        RoundedRectangle:
+                            size: self.size
+                            pos: self.pos
+                            radius: [dp(10),]
+
+<CampoTexto@TextInput>:
+    size_hint_y: None
+    height: dp(50)
+    multiline: False
+    font_size: '16sp'
+    padding: [dp(15), dp(10), dp(15), dp(10)]
+    background_color: 1, 1, 1, 0.7
+    foreground_color: 0.1, 0.1, 0.1, 1
+    canvas.before:
+        Color:
+            rgba: 0.7, 0.7, 0.7, 0.5  # Color del borde
+        Line:
+            width: 1.2
+            rounded_rectangle: 
+                (self.x, self.y, self.width, self.height, dp(10))

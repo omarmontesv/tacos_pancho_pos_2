@@ -1,0 +1,17 @@
+<PagoScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        spacing: 20
+        padding: 20
+
+        Label:
+            text: "Selecciona método de pago"
+            font_size: 24
+
+        Button:
+            text: "Pago en efectivo"
+            on_release: root.pagar("efectivo")
+
+        Button:
+            text: "Pago con tarjeta"
+            on_release: root.pagar("tarjeta")

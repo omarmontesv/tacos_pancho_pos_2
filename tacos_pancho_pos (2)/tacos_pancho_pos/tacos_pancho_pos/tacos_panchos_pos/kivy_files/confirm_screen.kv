@@ -1,0 +1,17 @@
+<ConfirmScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 20
+
+        Label:
+            id: label_confirm
+            font_size: 20
+            halign: 'center'
+            valign: 'middle'
+
+        Button:
+            text: "Cerrar sesión"
+            on_release:
+                app.current_user_id = None
+                root.manager.current = "login_screen"

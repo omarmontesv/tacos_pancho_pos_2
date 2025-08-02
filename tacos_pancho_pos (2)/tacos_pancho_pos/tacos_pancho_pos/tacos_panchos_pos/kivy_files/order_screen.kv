@@ -1,0 +1,134 @@
+<OrderScreen>:
+    canvas.before:
+        Rectangle:
+            source: 'images/fondoinicio.jpg'
+            size: self.size
+            pos: self.pos
+
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(40)
+        spacing: dp(20)
+        
+        Label:
+            text: '¿Cómo deseas ordenar?'
+            font_size: '32sp'
+            bold: True
+            color: 0, 0, 0, 1
+            size_hint_y: None
+            height: dp(60)
+
+        BoxLayout:
+            orientation: 'vertical'
+            spacing: dp(20)
+            padding: dp(20)
+            size_hint_y: None
+            height: dp(300)
+            pos_hint: {'center_x': 0.5}
+            canvas.before:
+                Color:
+                    rgba: 1, 1, 1, 0.9
+                RoundedRectangle:
+                    size: self.size
+                    pos: self.pos
+                    radius: [25,]
+
+            Button:
+                text: '  Comer en Mesa'
+                background_color: 0.2, 0.7, 0.2, 1
+                background_normal: ''
+                color: 1, 1, 1, 1
+                font_size: '22sp'
+                bold: True
+                size_hint_y: None
+                height: dp(70)
+                on_release: root.select_mesa()
+                
+                canvas.before:
+                    Color:
+                        rgba: 0, 0, 0, 0.2
+                    RoundedRectangle:
+                        size: self.size[0]+dp(4), self.size[1]+dp(4)
+                        pos: self.pos[0]-dp(2), self.pos[1]-dp(2)
+                        radius: [15,]
+                    Color:
+                        rgba: self.background_color
+                    RoundedRectangle:
+                        size: self.size
+                        pos: self.pos
+                        radius: [15,]
+
+            Button:
+                text: '  Para Llevar'
+                background_color: 0.9, 0.5, 0.2, 1
+                background_normal: ''
+                color: 1, 1, 1, 1
+                font_size: '22sp'
+                bold: True
+                size_hint_y: None
+                height: dp(70)
+                on_release: root.select_llevar()
+                
+                canvas.before:
+                    Color:
+                        rgba: 0, 0, 0, 0.2
+                    RoundedRectangle:
+                        size: self.size[0]+dp(4), self.size[1]+dp(4)
+                        pos: self.pos[0]-dp(2), self.pos[1]-dp(2)
+                        radius: [15,]
+                    Color:
+                        rgba: self.background_color
+                    RoundedRectangle:
+                        size: self.size
+                        pos: self.pos
+                        radius: [15,]
+
+<Popup>:
+    background: ''
+    separator_height: 0
+    title_size: '20sp'
+    title_color: 0.2, 0.2, 0.2, 1
+    canvas.before:
+        Color:
+            rgba: 0, 0, 0, 0.5
+        Rectangle:
+            size: self.size
+            pos: self.pos
+
+<MesaPopup>:
+    size_hint: 0.85, 0.6
+    BoxLayout:
+        orientation: 'vertical'
+        spacing: dp(15)
+        padding: dp(20)
+        canvas.before:
+            Color:
+                rgba: 1, 1, 1, 0.98
+            RoundedRectangle:
+                size: self.size
+                pos: self.pos
+                radius: [25,]
+            Color:
+                rgba: 0.8, 0.8, 0.8, 1
+            Line:
+                width: 1.2
+                rounded_rectangle: [self.x, self.y, self.width, self.height, 25]
+
+<LlevarPopup>:
+    size_hint: 0.85, 0.6
+    BoxLayout:
+        orientation: 'vertical'
+        spacing: dp(15)
+        padding: dp(20)
+        canvas.before:
+            Color:
+                rgba: 1, 1, 1, 0.98
+            RoundedRectangle:
+                size: self.size
+                pos: self.pos
+                radius: [25,]
+            Color:
+                rgba: 0.8, 0.8, 0.8, 1
+            Line:
+                width: 1.2
+                rounded_rectangle: [self.x, self.y, self.width, self.height, 25]

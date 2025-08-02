@@ -1,0 +1,60 @@
+<MenuScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        spacing: dp(10)
+        padding: dp(10)
+
+        # Barra superior con botones de navegación
+        BoxLayout:
+            size_hint_y: None
+            height: dp(50)
+            spacing: dp(5)
+            
+            Button:
+                text: "← Volver"
+                size_hint_x: 0.2
+                background_color: 0.2, 0.4, 0.8, 1
+                background_normal: ''
+                on_release: root.volver_menu()
+
+            Label:
+                text: "Menú Principal"
+                font_size: '20sp'
+                bold: True
+                halign: 'center'
+                size_hint_x: 0.6
+
+            Button:
+                text: "Carrito"
+                size_hint_x: 0.2
+                background_color: 0.8, 0.4, 0, 1
+                background_normal: ''
+                on_release: root.ver_carrito_screen()
+
+        # Selector de categorías
+        BoxLayout:
+            size_hint_y: None
+            height: dp(50)
+            spacing: dp(5)
+            
+            Button:
+                text: "Tacos"
+                on_release: root.mostrar_categoria("Tacos")
+                background_color: 0.2, 0.6, 1, 1
+                background_normal: ''
+                
+            Button:
+                text: "Bebidas"
+                on_release: root.mostrar_categoria("Bebidas")
+                background_color: 0.2, 0.6, 1, 1
+                background_normal: ''
+
+        # Contenedor de productos
+        ScrollView:
+            BoxLayout:
+                id: productos_box
+                orientation: 'vertical'
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: dp(10)
+                padding: dp(10)
